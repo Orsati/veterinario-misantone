@@ -144,8 +144,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!lightbox.open) lightbox.showModal();
         };
         const chiudiLb = () => {
+            clearTimeout(timerChiusura);
             lightbox.classList.add('chiusura');
-            timerChiusura = setTimeout(() => { lightbox.close(); lightbox.classList.remove('chiusura'); }, 180);
+            timerChiusura = setTimeout(() => { if (lightbox.open) lightbox.close(); lightbox.classList.remove('chiusura'); }, 180);
         };
 
         items.forEach((btn, i) => btn.addEventListener('click', () => apriLb(i)));
@@ -207,6 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
             span.style.top = `${Math.max(24, Math.min(rect.height - 24, clientY - rect.top))}px`;
             stage.appendChild(span);
             span.addEventListener('animationend', () => span.remove(), { once: true });
+            setTimeout(() => span.remove(), 1100);
         };
 
         const registraCarezza = (clientX, clientY, inclinazione = true, forza = false) => {
@@ -232,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         stage.addEventListener('pointerdown', e => {
             attivo = true;
-            stage.setPointerCapture(e.pointerId);
+            try { stage.setPointerCapture(e.pointerId); } catch {}
             registraCarezza(e.clientX, e.clientY, true, true);
             if (navigator.vibrate) navigator.vibrate(8);
         });
@@ -310,7 +312,7 @@ document.addEventListener('DOMContentLoaded', () => {
             startX = e.clientX - tx;
             startY = e.clientY - ty;
             mappaImg.style.transition = 'none';
-            mappaImg.setPointerCapture(e.pointerId);
+            try { mappaImg.setPointerCapture(e.pointerId); } catch {}
         });
         mappaImg.addEventListener('pointermove', e => {
             if (!trascina) return;
@@ -341,8 +343,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!mobileMenu.open) mobileMenu.showModal();
     };
     const chiudi = () => {
+        clearTimeout(chiusura);
         mobileMenu.classList.add('chiusura');
-        chiusura = setTimeout(() => { mobileMenu.close(); mobileMenu.classList.remove('chiusura'); }, 160);
+        chiusura = setTimeout(() => { if (mobileMenu.open) mobileMenu.close(); mobileMenu.classList.remove('chiusura'); }, 160);
     };
 
     if (menuOpen) menuOpen.addEventListener('click', apri);
